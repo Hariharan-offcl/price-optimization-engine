@@ -1,0 +1,36 @@
+#!/bin/bash
+echo "=== Price Optimization Engine - Setup Verification ==="
+echo ""
+
+echo "Checking Backend Files:"
+echo "  server.js: $(test -f backend/server.js && echo '✓' || echo '✗')"
+echo "  routes/products.js: $(test -f backend/routes/products.js && echo '✓' || echo '✗')"
+echo "  routes/analytics.js: $(test -f backend/routes/analytics.js && echo '✓' || echo '✗')"
+echo "  routes/ab-testing.js: $(test -f backend/routes/ab-testing.js && echo '✓' || echo '✗')"
+echo "  config/database.js: $(test -f backend/config/database.js && echo '✓' || echo '✗')"
+echo "  services/mlBridge.js: $(test -f backend/services/mlBridge.js && echo '✓' || echo '✗')"
+
+echo ""
+echo "Checking ML Service Files:"
+echo "  main.py: $(test -f ml-service/main.py && echo '✓' || echo '✗')"
+echo "  api/routes.py: $(test -f ml-service/api/routes.py && echo '✓' || echo '✗')"
+echo "  models/elasticity/price_elasticity.py: $(test -f ml-service/models/elasticity/price_elasticity.py && echo '✓' || echo '✗')"
+echo "  models/forecasting/demand_forecaster.py: $(test -f ml-service/models/forecasting/demand_forecaster.py && echo '✓' || echo '✗')"
+echo "  models/optimization/revenue_optimizer.py: $(test -f ml-service/models/optimization/revenue_optimizer.py && echo '✓' || echo '✗')"
+echo "  services/external_data.py: $(test -f ml-service/services/external_data.py && echo '✓' || echo '✗')"
+echo "  requirements.txt: $(test -f ml-service/requirements.txt && echo '✓' || echo '✗')"
+
+echo ""
+echo "Checking Frontend Files:"
+echo "  src/App.jsx: $(test -f web-ui/src/App.jsx && echo '✓' || echo '✗')"
+echo "  src/hooks/useWebSocket.js: $(test -f web-ui/src/hooks/useWebSocket.js && echo '✓' || echo '✗')"
+echo "  src/hooks/useABTesting.js: $(test -f web-ui/src/hooks/useABTesting.js && echo '✓' || echo '✗')"
+echo "  package.json: $(test -f web-ui/package.json && echo '✓' || echo '✗')"
+
+echo ""
+echo "Checking Documentation:"
+echo "  IMPLEMENTATION_SUMMARY.md: $(test -f IMPLEMENTATION_SUMMARY.md && echo '✓' || echo '✗')"
+echo "  setup.sh: $(test -f setup.sh && echo '✓' || echo '✗')"
+
+echo ""
+echo "=== Verification Complete ==="
